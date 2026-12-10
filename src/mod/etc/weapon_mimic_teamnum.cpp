@@ -422,7 +422,7 @@ namespace Mod::Etc::Weapon_Mimic_Teamnum
 		CMod() : IMod("Etc:Weapon_Mimic_Teamnum")
 		{
 #if !defined _WINDOWS
-			/* inline in the two inputs there, which are hooked below */
+			/* only the two inputs call it there, and they are hooked below */
 			MOD_ADD_DETOUR_MEMBER(CTFPointWeaponMimic_Fire, "CTFPointWeaponMimic::Fire");
 #endif
 			MOD_ADD_DETOUR_MEMBER(CTFPointWeaponMimic_InputFireOnce, "CTFPointWeaponMimic::InputFireOnce");
