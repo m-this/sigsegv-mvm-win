@@ -48,7 +48,7 @@ on:
         description: alliedmodders/sourcemod branch, tag or commit to build against (1.11-dev for a 1.12 server)
         default: a830fd1dd6f69f57a6cd774eec883307a70a889b
       extensions_run:
-        description: id of a tf2-archipelago Extensions run whose bundle (CBaseNPC, Actions, REST in Pawn built for SourceMod 1.13) the bed installs; empty takes the latest successful run on archipelago_ref
+        description: id of a tf2-archipelago Extensions run whose bundle (CBaseNPC, Actions, REST in Pawn built for SourceMod 1.13) the bed installs; empty takes the run for the head commit of archipelago_ref, waiting up to 60 min if it is still running and failing if it failed
         default: ''
 
 permissions:
@@ -217,7 +217,7 @@ jobs:
         done
         git ls-files -z | xargs -0 touch -h -t $old
         git submodule foreach --quiet --recursive 'git ls-files -z | xargs -0 touch -h -t 200001010000'
-        prev=$(cat "$OUT/built-from" 2>/dev/null || true)
+        prev=$(cat "$OUT/built-from" 2>/dev/null)|| true
         if [ -n "$prev" ] && git cat-file -e "$prev^{commit}" 2>/dev/null; then
           changed=$(git diff --name-only "$prev" HEAD)
           echo "objects from $prev; $(echo "$changed" | grep -c .) files changed since"
@@ -317,9 +317,29 @@ jobs:
         EXTENSIONS_RUN: ${{ inputs.extensions_run }}
         REF: ${{ inputs.archipelago_ref || 'main' }}
       run: |
+        set -euo pipefail
         run=$EXTENSIONS_RUN
-        [ -n "$run" ] || run=$(gh run list -R m-this/tf2-archipelago -w extensions.yml -b "$REF" -s success -L 1 --json databaseId -q '.[0].databaseId')
-        [ -n "$run" ] || { echo "no successful Extensions run on $REF"; exit 1; }
+        if [ -z "$run" ]; then
+          sha=$(gh api "repos/m-this/tf2-archipelago/commits/$REF" -q .sha)
+          echo "head of $REF: $sha"
+          url="https://github.com/m-this/tf2-archipelago/actions/workflows/extensions.yml?query=branch%3A$REF"
+          # The bundle must come from the head commit, never from an older run.
+          # 120 polls of 30 s bound the wait at 60 min.
+          for _ in $(seq 120); do
+            read -r run status conclusion < <(gh run list -R m-this/tf2-archipelago -w extensions.yml -c "$sha" -L 1 --json databaseId,status,conclusion -q '.[0] // empty | "\(.databaseId) \(.status) \(.conclusion)"') || true
+            run=${run:-}; status=${status:-}; conclusion=${conclusion:-}
+            if [ "$status" = completed ]; then
+              [ "$conclusion" = success ] && break
+              echo "::error::Extensions run $run for $sha ended $conclusion: $url"
+              exit 1
+            fi
+            [ -n "$run" ] || { echo "::error::no Extensions run for $sha: $url"; exit 1; }
+            echo "Extensions run $run for $sha is $status, waiting"
+            sleep 30
+          done
+          [ "$status" = completed ] && [ "$conclusion" = success ] || { echo "::error::Extensions run $run for $sha still $status after 60 min: $url"; exit 1; }
+        fi
+        echo "Extensions run $run (explicit or head of $REF)"
         echo "run=$run" >> "$GITHUB_OUTPUT"
     - uses: actions/download-artifact@v4
       with:
