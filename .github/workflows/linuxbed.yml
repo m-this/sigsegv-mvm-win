@@ -36,7 +36,7 @@ on:
         description: a launcher config.json, as JSON text, whose settings the bed plays; winbed keeps its own machine, room and server fields (needs a tf2-archipelago ref with winbed -config)
         default: ''
       extensions_run:
-        description: id of a tf2-archipelago Extensions run whose bundle (CBaseNPC, Actions, REST in Pawn built for SourceMod 1.13) the bed installs; empty takes the latest successful run on archipelago_ref
+        description: id of a tf2-archipelago Extensions run whose bundle (CBaseNPC, Actions, REST in Pawn built for SourceMod 1.13) the bed installs; empty takes the run for the head commit of archipelago_ref, waiting up to 60 min if it is still running and failing if it failed
         default: ''
       sigmod_run:
         description: id of a Build and Release run whose package-linux to install instead of the pinned release
@@ -85,9 +85,29 @@ jobs:
         EXTENSIONS_RUN: ${{ inputs.extensions_run }}
         REF: ${{ inputs.archipelago_ref || 'main' }}
       run: |
+        set -euo pipefail
         run=$EXTENSIONS_RUN
-        [ -n "$run" ] || run=$(gh run list -R m-this/tf2-archipelago -w extensions.yml -b "$REF" -s success -L 1 --json databaseId -q '.[0].databaseId')
-        [ -n "$run" ] || { echo "no successful Extensions run on $REF"; exit 1; }
+        if [ -z "$run" ]; then
+          sha=$(gh api "repos/m-this/tf2-archipelago/commits/$REF" -q .sha)
+          echo "head of $REF: $sha"
+          url="https://github.com/m-this/tf2-archipelago/actions/workflows/extensions.yml?query=branch%3A$REF"
+          # The bundle must come from the head commit, never from an older run.
+          # 120 polls of 30 s bound the wait at 60 min.
+          for _ in $(seq 120); do
+            read -r run status conclusion < <(gh run list -R m-this/tf2-archipelago -w extensions.yml -c "$sha" -L 1 --json databaseId,status,conclusion -q '.[0] // empty | "\(.databaseId) \(.status) \(.conclusion)"') || true
+            run=${run:-}; status=${status:-}; conclusion=${conclusion:-}
+            if [ "$status" = completed ]; then
+              [ "$conclusion" = success ] && break
+              echo "::error::Extensions run $run for $sha ended $conclusion: $url"
+              exit 1
+            fi
+            [ -n "$run" ] || { echo "::error::no Extensions run for $sha: $url"; exit 1; }
+            echo "Extensions run $run for $sha is $status, waiting"
+            sleep 30
+          done
+          [ "$status" = completed ] && [ "$conclusion" = success ] || { echo "::error::Extensions run $run for $sha still $status after 60 min: $url"; exit 1; }
+        fi
+        echo "Extensions run $run (explicit or head of $REF)"
         echo "run=$run" >> "$GITHUB_OUTPUT"
     - uses: actions/download-artifact@v4
       with:
@@ -285,7 +305,7 @@ jobs:
       env:
         WINBED_NO_SIGMOD: ${{ inputs.no_sigmod && '1' || '' }}
       run: |
-        starts=$(grep -a -c "server_srv.so loaded" out/winbed.out || true)
+        starts=$(grep -a -c "server_srv.so loaded" out/winbed.out)|| true
         echo "server starts: $starts"
         [ -n "$WINBED_NO_SIGMOD" ] || grep -a -q "CExtSigsegv: compiled @" out/winbed.out out/console.log || { echo "SigMod did not load"; exit 1; }
         [ "${starts:-0}" -le 1 ] || { echo "the server started $starts times: it crashed"; exit 1; }
