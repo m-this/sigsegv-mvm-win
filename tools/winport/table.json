@@ -1,35 +1,35 @@
 {
- "build": "11331831",
- "manifest": "7473090910256844501",
+ "build": "11345174",
+ "manifest": "5316291894220020161",
  "binaries": {
   "server": {
    "path": "tf/bin/server.dll",
-   "TimeDateStamp": "0x6b1b1d37",
-   "SizeOfImage": "0xcbb000"
+   "TimeDateStamp": "0x6b219442",
+   "SizeOfImage": "0xca8000"
   },
   "engine": {
    "path": "bin/engine.dll",
-   "TimeDateStamp": "0x6b170456",
+   "TimeDateStamp": "0x6b219330",
    "SizeOfImage": "0x6d9000"
   },
   "dedicated": {
    "path": "bin/dedicated.dll",
-   "TimeDateStamp": "0x6b1627e1",
+   "TimeDateStamp": "0x6b219310",
    "SizeOfImage": "0x14c000"
   },
   "soundemittersystem": {
    "path": "bin/SoundEmitterSystem.dll",
-   "TimeDateStamp": "0x6b16279a",
+   "TimeDateStamp": "0x6b2186ff",
    "SizeOfImage": "0x37000"
   },
   "tier0": {
    "path": "bin/tier0.dll",
-   "TimeDateStamp": "0x6b1091f8",
+   "TimeDateStamp": "0x6b21845b",
    "SizeOfImage": "0x58000"
   },
   "vscript": {
    "path": "bin/vscript.dll",
-   "TimeDateStamp": "0x6b162758",
+   "TimeDateStamp": "0x6b2186a5",
    "SizeOfImage": "0x7d000"
   }
  }
