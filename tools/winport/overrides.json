@@ -276,9 +276,9 @@
   "why": "corroborated by tools/winport/corroborate.py: shares the string 'halloween_souls_pack' with the Linux function, and 2 of its 2 matched callees"
  },
  "_ZN12CTFGameStats17SendStatsToPlayerEP9CTFPlayerb": {
-  "rva": "0x4ae9e0",
-  "build": "11331831",
-  "carried": "from 11326272 0x4ae9e0 by tools/winport/carry.py: server.dll, 689 bytes",
+  "rva": "0x4af3a0",
+  "build": "11345174",
+  "carried": "from 11331831 0x4ae9e0 read by hand: holds PlayerStatsUpdate and MapStatsUpdate, between carried neighbours both moved +0x9c0",
   "why": "corroborated by tools/winport/corroborate.py: shares the string 'MapStatsUpdate', 'PlayerStatsUpdate' with the Linux function, and 6 of its 6 matched callees"
  },
  "_ZN12CTFStickBomb5SmackEv": {
@@ -445,15 +445,15 @@
   "carried": "from 11331831 0xfed0 by tools/winport/carry.py: dedicated.dll, 33 bytes"
  },
  "_ZN15CEconItemSchema17GetItemDefinitionEi": {
-  "rva": "0x3baad0",
-  "build": "11331831",
-  "carried": "from 11326272 0x3baad0 by tools/winport/carry.py: server.dll, 246 bytes",
+  "rva": "0x3baf00",
+  "build": "11345174",
+  "carried": "from 11331831 0x3baad0 read by hand: 0x330 after GetAttributeDefinitionByName as on 11331831, between carried neighbours moved +0x430",
   "why": "called by 12 of its 14 matched callers; a map lookup on this+0xc4. The Linux const overload is a jmp to the same body"
  },
  "_ZN15CEconItemSchema22GetAttributeDefinitionEi": {
-  "rva": "0x3ba770",
-  "build": "11331831",
-  "carried": "from 11326272 0x3ba770 by tools/winport/carry.py: server.dll, 37 bytes",
+  "rva": "0x3baba0",
+  "build": "11345174",
+  "carried": "from 11331831 0x3ba770 read by hand: bounds check against +0x250 and load from the array at +0x244, ret 4; neighbours moved +0x430",
   "why": "called by 7 of its 8 matched callers; a map lookup on this+0x1bc. The Linux const overload is a jmp to the same body"
  },
  "_ZN15CHeadlessHatman5SpawnEv": {
@@ -574,10 +574,10 @@
   "why": "read by hand, 11117211: 0x61ad50, which the string match picked, is not the static Create(CTFPlayer *). It is a thiscall member of the medigun (this in ecx, the owner handle at +0x86c, called at 0x61c9b5 from the weapon's think with the shield flag at +0x832); Linux's Create is inlined into it. A static detour on it reads its argument off the stack, gets garbage for the player and faults in CAttributeManager::AttribHookValue. The shield colour is cosmetic; the mod's ShieldTouch patch does not need it"
  },
  "_Z18GetPlayerClassDataj": {
-  "rva": "0x46a980",
-  "build": "11331831",
+  "rva": "0x46b330",
+  "build": "11345174",
   "why": "read by hand: the class data table's base from the global at 0x109c5c48 (the manager), plus 0xc, plus the class index times 0x8f0, Linux's body to the byte. 46 direct callers (49 on Linux, a few inlined), among them CTFPlayerClassShared::GetHandModelName (0x531ac0). cdecl, plain ret",
-  "carried": "from 11326272 0x46a980 by tools/winport/carry.py: server.dll, 22 bytes"
+  "carried": "from 11331831 0x46a980 read by hand: class index times 0x8f0 plus 0xc from the manager global at 0x109baec0, the 11331831 body; 46 direct callers"
  },
  "_Z18TFInventoryManagerv": {
   "rva": "0x3cc480",
@@ -930,9 +930,9 @@
   "why": "string lead, agreed by strings: 43 shared string(s), 28/29 matched callees, windows/linux size 4976/5797"
  },
  "_ZN9CTFPlayer22PlayTauntSceneFromItemEPK13CEconItemView": {
-  "rva": "0x5085e0",
-  "build": "11331831",
-  "carried": "from 11326272 0x5085e0 by tools/winport/carry.py: server.dll, 3029 bytes",
+  "rva": "0x508f50",
+  "build": "11345174",
+  "carried": "from 11331831 0x5085e0 read by hand: holds #TF_PartnerTaunt_Blocked, #TF_PartnerTaunt_TooHigh and Conga Taunt; neighbours moved +0x970",
   "why": "string lead, agreed by strings: 13 shared string(s), 19/22 matched callees, windows/linux size 2912/5299"
  },
  "_ZN9CTFPlayer24CreateDisguiseWeaponListEPS_": {
@@ -1008,15 +1008,15 @@
   "why": "string lead, agreed by strings+callees: 1 shared string(s), 4/5 matched callees, windows/linux size 336/359"
  },
  "_ZNK15CEconItemSchema17GetItemDefinitionEi": {
-  "rva": "0x3baad0",
-  "build": "11331831",
-  "carried": "from 11326272 0x3baad0 by tools/winport/carry.py: server.dll, 246 bytes",
+  "rva": "0x3baf00",
+  "build": "11345174",
+  "carried": "from 11331831 0x3baad0 read by hand: same body as the non-const one, as on 11331831",
   "why": "called by 12 of its 14 matched callers; a map lookup on this+0xc4. The Linux const overload is a jmp to the same body"
  },
  "_ZNK15CEconItemSchema22GetAttributeDefinitionEi": {
-  "rva": "0x3ba770",
-  "build": "11331831",
-  "carried": "from 11326272 0x3ba770 by tools/winport/carry.py: server.dll, 37 bytes",
+  "rva": "0x3baba0",
+  "build": "11345174",
+  "carried": "from 11331831 0x3ba770 read by hand: same body as the non-const one, as on 11331831",
   "why": "called by 7 of its 8 matched callers; a map lookup on this+0x1bc. The Linux const overload is a jmp to the same body"
  },
  "_ZNK15CTFFlameManager23BCanBurnEntityThisFrameEP11CBaseEntity": {
@@ -1105,9 +1105,9 @@
  },
  "_ZN15CEconItemSchema23GetItemDefinitionByNameEPKc": {
   "name": "CEconItemSchema::GetItemDefinitionByName [clone]",
-  "rva": "0x3bab40",
-  "build": "11331831",
-  "carried": "from 11326272 0x3bab40 by tools/winport/carry.py: server.dll, 134 bytes",
+  "rva": "0x3baf70",
+  "build": "11345174",
+  "carried": "from 11331831 0x3bab40 read by hand: 0x70 after GetItemDefinition as on 11331831, 42 direct callers",
   "why": "turned away for field disagreement, pop as expected (ret 4); returns null on a null name, then walks the definition map at +0xe8 comparing each definition's name at +0xdc with the argument, the body Linux jumps to; the whole function, where Linux detours the .part clone GCC split after the null name check, which this body makes first (ECAttr_Extensions' detour maps a custom weapon name and is null safe)"
  },
  "_ZN6CTFBot20AllocatePlayerEntityEP7edict_tPKc": {
@@ -1236,9 +1236,9 @@
  },
  "_ZNK8CNavMesh10GetNavAreaERK6Vectorf": {
   "name": "CNavMesh::GetNavArea [vec]",
-  "rva": "0x4097a0",
-  "build": "11331831",
-  "carried": "from 11326272 0x4097a0 by tools/winport/carry.py: server.dll, 509 bytes",
+  "rva": "0x40a0b0",
+  "build": "11345174",
+  "carried": "from 11331831 0x4097a0 read by hand: holds the CNavMesh::GetNavArea VPROF string",
   "why": "GetNearestNavArea (0x408de0, the function naming its VPROF 'CNavMesh::GetNearestNavArea') calls it first with (pos, a float constant) when neither checkLOS nor checkGround is set and returns its answer when not null, as the SDK does; thiscall, ret 8. Linux finds it by signature, so it has no symbol to match"
  },
  "_ZN14CBaseAnimating10LookupBoneEPKc": {
@@ -1532,9 +1532,9 @@
   "why": "read by hand: thiscall, ret 4; walks m_Attributes (+4, count at +0x10, 0x10 a record), looks up each record's definition by index through the item schema and compares it with the argument; on a match shifts the tail down, decrements the count and calls the manager at +0x18 through slot 0x34, as the Linux body removes and notifies"
  },
  "_ZN4Path7ComputeI14CTFBotPathCostEEbP8INextBotRK6VectorRT_fbb": {
-  "rva": "0x569cf0",
-  "build": "11331831",
-  "carried": "from 11326272 0x569cf0 by tools/winport/carry.py: server.dll, not unique in the old build, but unmoved: the same 811 bytes at the same address",
+  "rva": "0x56a600",
+  "build": "11345174",
+  "carried": "from 11331831 0x569cf0 read by hand: holds the Path::Compute(goal) VPROF string, 0x330 before NavAreaBuildPath as on 11331831",
   "why": "read by hand: seven functions reference 'Path::Compute(goal)', one per cost functor; this one has 46 callers, all in the TFBot behaviours (0x56a284 to 0x57xxxx), where each of the other six has one"
  },
  "_ZN6CTFBot10LeaveSquadEv": {
@@ -1839,9 +1839,9 @@
   "why": "the 0xa28 bytes there are the Linux array's, byte for byte, and nowhere else in server.dll"
  },
  "s_acttableMelee": {
-  "rva": "0x9db088",
-  "build": "11331831",
-  "carried": "from 11326272 0x9db088 by tools/winport/carry.py: server.dll, 1 reference sites agree",
+  "rva": "0x9c9088",
+  "build": "11345174",
+  "carried": "from 11331831 0x9db088 read by hand: the 0x198 bytes there are the Linux array's, byte for byte, and nowhere else in server.dll",
   "why": "the 0x198 bytes there are the Linux array's, byte for byte, and nowhere else in server.dll"
  },
  "_ZL11s_TankModel": {
@@ -1875,15 +1875,15 @@
   "why": "the 13 pointers there name undefined, scout, sniper, soldier, demo, medic, heavy, pyro, spy, engineer, civilian, an empty string and random, the Linux short table, right after g_aPlayerClassNames_NonLocalized (0x9cdcbc)"
  },
  "g_szLoadoutStrings": {
-  "rva": "0x9c79c8",
-  "build": "11331831",
-  "carried": "from 11326272 0x9c79c8 by tools/winport/carry.py: server.dll, 1 reference sites agree",
+  "rva": "0x9b59c8",
+  "build": "11345174",
+  "carried": "from 11331831 0x9c79c8 read by hand: the 19 pointers there name primary to taunt, the Linux table entry for entry; neighbours moved -0x12000",
   "why": "the 19 pointers there name primary, secondary, melee, utility, building, pda, pda2, head, misc, action, an empty string, taunt and seven empty strings, the Linux table entry for entry"
  },
  "_ZL24g_LagCompensationManager": {
-  "rva": "0xa42f18",
-  "build": "11331831",
-  "carried": "from 11326272 0xa42f18 by tools/winport/carry.py: server.dll, 1 reference sites agree",
+  "rva": "0xa30eb8",
+  "build": "11345174",
+  "carried": "from 11331831 0xa42f18 read by hand: the static initializer at 0x1aca5 constructs it here (mov ecx, imm) and lagcompensation (0x9964c0) holds its address plus 0xc",
   "why": "read by hand: the static initializer at 0x1aca0 constructs it here (mov ecx, 0x10a3c6e8; call 0x2ed4c0), the constructor writes CLagCompensationManager's two vtables at +0 and +0xc, and lagcompensation (0x9a2458) holds 0x10a3c6f4, its ILagCompensationManager at +0xc"
  },
  "_ZL33g_RecipientFilterPredictionSystem": {
@@ -1925,8 +1925,8 @@
  },
  "_ZN14CBaseAnimating14LookupActivityEPKc": {
   "rva": "0x1cf8b0",
-  "build": "11331831",
-  "carried": "from 11326272 0x1cf8b0 by tools/winport/carry.py: server.dll, 106 bytes",
+  "build": "11345174",
+  "carried": "from 11331831 0x1cf8b0 read by hand: same address; thiscall, ret 4, calls the global LookupActivity(hdr, name) at 0x1c6df0",
   "name": "CBaseAnimating::LookupActivity",
   "why": "read by hand: the twin of LookupSequence (0x1cefb0) calling the global LookupActivity(hdr, name) instead, as on Linux; thiscall, ret 4. CTFPlayer::ClientCommand's inlined PlaySpecificSequence calls it first and plays the result as PLAYERANIMEVENT_CUSTOM (0x13), the Linux shape. Only Windows needs it: its PlaySpecificSequence is written in SigMod"
  },
@@ -2403,9 +2403,9 @@
   "why": "read by hand: the one call ClientCommand makes for -use_action_slot_item_server when m_bUsingActionSlot (+0x25b4) is set. Clears that flag with its state change, then with the grappling hook in use and the active weapon's id 0x65 switches to the last weapon if Weapon_CanSwitchTo allows, else SwitchToNextBestWeapon(last); the Linux body. No argument, plain ret"
  },
  "_ZNK19CEconItemDefinition17IterateAttributesEP26IEconItemAttributeIterator": {
-  "rva": "0x3bd1b0",
-  "build": "11331831",
-  "carried": "from 11326272 0x3bd1b0 by tools/winport/carry.py: server.dll, 95 bytes",
+  "rva": "0x3bd620",
+  "build": "11345174",
+  "carried": "from 11331831 0x3bd1b0 read by hand: 0x190 after ItemTesting_CreateTestDefinition as on 11331831, 16 direct callers",
   "why": "read by hand: CEconItemView::IterateAttributes (0x3c4ba0) calls it on GetStaticData() with its filtering iterator. Walks the static attributes (+0x1c, count +0x28, 8 bytes each), looks each index up in the schema's attribute map, and calls the attribute type's OnIterateAttributeValue(iterator, def, &value) (+0x24 here, +0x28 on Linux with two destructors), stopping on false; the Linux body. One argument, ret 4"
  },
  "win_g_DataObjectAccessSystem_m_Accessors": {
@@ -2498,9 +2498,9 @@
   "why": "read by hand: slot 24 of CUpgrades' table (Linux 25); calls CBaseTrigger::Spawn (0x360300, CBaseTrigger's slot 24) first and InitTrigger after, the Linux body"
  },
  "_ZN9CUpgradesD0Ev": {
-  "rva": "0x5f6fb0",
-  "build": "11331831",
-  "carried": "from 11326272 0x5f6fb0 by tools/winport/carry.py: server.dll, 133 bytes",
+  "rva": "0x5f7990",
+  "build": "11345174",
+  "carried": "from 11331831 0x5f6fb0 read by hand: slot 0 of CUpgrades' table (0x108b7ee8)",
   "vtidx": 0,
   "why": "read by hand: slot 0 of CUpgrades' table, the scalar deleting destructor: destroys the outputs, calls the base destructor (0x2303e0), tests the flags and frees through 0x1e9af0, ret 4. It holds ~CUpgrades' body, which has no function of its own on Windows"
  },
@@ -2844,9 +2844,9 @@
   "why": "read by hand: a null name check, the EmitSound_t built from its arguments and the call into EmitSound(filter, index, EmitSound_t&), the Linux body; cdecl, plain ret; 54 direct callers, as Linux has 54"
  },
  "_ZN9CTFPlayer16DropCurrencyPackE17CurrencyRewards_tibP11CBasePlayer": {
-  "rva": "0x4ed940",
-  "build": "11331831",
-  "carried": "from 11326272 0x4ed940 by tools/winport/carry.py: server.dll, 703 bytes",
+  "rva": "0x4ee2b0",
+  "build": "11345174",
+  "carried": "from 11331831 0x4ed940 read by hand: references item_currencypack_small and item_currencypack_custom; neighbours moved +0x970",
   "why": "read by hand: 'item_currencypack_small/medium/large' through CBaseEntity::Create, 'item_currencypack_custom' through CreateNoSpawn, the random spread, DispatchSpawn and CTFPowerup::DropSingleInstance, the Linux body; ret 16 for its four arguments; one direct caller (Event_Killed) as on Linux"
  },
  "_ZNK20CTFPlayerClassShared16GetHandModelNameEi": {
@@ -3358,9 +3358,9 @@
  },
  "_ZN15CEconItemSchema28GetAttributeDefinitionByNameEPKc": {
   "why": "found by hand on 11087207, where the update rewrote it and the 'CEconItemSchema::GetAttributeDefinitionByName' profiler string is gone",
-  "rva": "0x3ba7a0",
-  "build": "11331831",
-  "carried": "from 11326272 0x3ba7a0 by tools/winport/carry.py: server.dll, 117 bytes"
+  "rva": "0x3babd0",
+  "build": "11345174",
+  "carried": "from 11331831 0x3ba7a0 read by hand: follows GetAttributeDefinition as on 11331831 (0x30 after it), 127 direct callers; neighbours moved +0x430"
  },
  "_ZN9CTFPlayer13ItemIsAllowedEP13CEconItemView": {
   "why": "the matcher lost it on 11087207, where GCC split the Linux body into a .part.0 clone: 'allowed in medieval mode' and 'passtime', the Linux callees",
@@ -4072,10 +4072,10 @@
   "carried": "from 11331831 0x526ce0 by tools/winport/carry.py: server.dll, 372 bytes"
  },
  "_ZN15static_attrib_t22BInitFromKV_SingleLineEPKcP9KeyValuesP10CUtlVectorI10CUtlString10CUtlMemoryIS5_iEEb": {
-  "rva": "0x3b29d0",
-  "build": "11331831",
+  "rva": "0x3b2e00",
+  "build": "11345174",
   "why": "of the two functions holding the set bonus attribute error strings (the Linux MultiLine and SingleLine each hold them), the one popping 0x10 bytes for the four arguments of SingleLine; MultiLine (three arguments, ret 0xc) is the one before it, as the name order has them",
-  "carried": "from 11326272 0x3b29d0 by tools/winport/carry.py: server.dll, 390 bytes"
+  "carried": "from 11331831 0x3b29d0 read by hand: holds the Context '%s': Attribute \"%s\" parse errors"
  },
  "_ZNK13CEconItemView16GetAnimationSlotEv": {
   "rva": "0x3c56b0",
@@ -4772,10 +4772,10 @@
   "carried": "from 11331831 0x52b1e0 by tools/winport/carry.py: server.dll, 1381 bytes"
  },
  "_ZL19Script_StringToFilePKcS0_": {
-  "rva": "0x38b990",
-  "build": "11331831",
+  "rva": "0x38bd30",
+  "build": "11345174",
   "why": "read by hand: holds 'StringToFile() file name cannot contain '..'' and 'Script_StringToFile: NULL/empty file name', the two strings of Linux's body, and is registered as a script function at 0x38c611. cdecl",
-  "carried": "from 11326272 0x38b990 by tools/winport/carry.py: server.dll, 2026 bytes"
+  "carried": "from 11331831 0x38b990 read by hand: holds the NULL/empty file name and '..' strings of Linux's body, registered as a script function at 0x38ec11"
  },
  "_ZN15CVoteController11TryCastVoteEiPKc": {
   "name": "CVoteController::TryCastVote [clone]",
@@ -5186,10 +5186,10 @@
  },
  "_ZN14CVEngineServer12Con_NXPrintfEPK12con_nprint_sPKcz": {
   "lib": "engine",
-  "rva": "0x13de50",
-  "build": "11331831",
+  "rva": "0x13df10",
+  "build": "11345174",
   "why": "read by hand, engine.dll: slot 47 of CVEngineServer's table, as on Linux. Returns when IsDedicatedServer (+0x8) holds, else formats and calls Con_NXPrintf; the Linux one is an empty ret. A varargs member: cdecl with this on the stack, plain ret",
-  "carried": "from 11326272 0x13de50 by tools/winport/carry.py: engine.dll, 94 bytes"
+  "carried": "from 11331831 0x13de50 read by hand: engine.dll: slot 47 of CVEngineServer's table (0x319b84), IsDedicatedServer test then format and call, the 11331831 body"
  },
  "_Z11ConColorMsgRK5ColorPKcz": {
   "lib": "tier0",
@@ -5491,10 +5491,10 @@
  },
  "_ZN11CGameServer18SendClientMessagesEb": {
   "lib": "engine",
-  "rva": "0x132e90",
-  "build": "11331831",
+  "rva": "0x132f30",
+  "build": "11345174",
   "why": "read by hand, engine.dll: slot 46 of CGameServer's table (Linux 47), the only code with the 'SendClientMessages' profiler scope in sv_main.cpp, Linux's body. Thiscall, ret 4",
-  "carried": "from 11326272 0x132e90 by tools/winport/carry.py: engine.dll, 694 bytes"
+  "carried": "from 11331831 0x132e90 read by hand: engine.dll: holds the sv_main.cpp Networking VPROF strings; neighbours moved +0xa0"
  },
  "_ZN12PackedEntity24GetPropsChangedAfterTickEiPii": {
   "lib": "engine",
@@ -6026,10 +6026,10 @@
  },
  "_ZN6ActionI7CZombieE11ApplyResultEPS0_P8BehaviorIS0_E12ActionResultIS0_E": {
   "name": "Action<CZombie>::ApplyResult",
-  "rva": "0x5bfd60",
-  "build": "11331831",
+  "rva": "0x5c0670",
+  "build": "11345174",
   "why": "read by hand: the ApplyResult instance (CHANGE_TO, SUSPEND_FOR and DONE, RESUME debug strings) that CZombieBehavior::Update (0x5c0f00) calls; thiscall, ret 0x14",
-  "carried": "from 11326272 0x5bfd60 by tools/winport/carry.py: server.dll, not unique in the old build, but unmoved: the same 1340 bytes at the same address"
+  "carried": "from 11331831 0x5bfd60 read by hand: holds CHANGE_TO and DONE, RESUME; neighbours moved +0x910"
  },
  "_Z11TheNextBotsv": {
   "rva": "0x416b50",
@@ -6050,10 +6050,10 @@
   "carried": "from 11331831 0x2f91c0 by tools/winport/carry.py: server.dll, 106 bytes"
  },
  "_ZN6ActionI7CZombieE14InvokeOnResumeEPS0_P8BehaviorIS0_EPS1_": {
-  "rva": "0x5c06e0",
-  "build": "11331831",
+  "rva": "0x5c0ff0",
+  "build": "11345174",
   "why": "read by hand: the RESUMING body that Action<CZombie>::ApplyResult (0x5bf4e0) calls and that calls it back; same shape as Action<CTFBot>::InvokeOnResume (0x557960); thiscall with the ActionResult return pointer, ret 0x10",
-  "carried": "from 11326272 0x5c06e0 by tools/winport/carry.py: server.dll, not unique in the old build, but unmoved: the same 391 bytes at the same address"
+  "carried": "from 11331831 0x5c06e0 read by hand: holds RESUMING; neighbours moved +0x910"
  },
  "_ZN6ActionI7CZombieE11InvokeOnEndEPS0_P8BehaviorIS0_EPS1_": {
   "rva": "0x418710",
@@ -6068,10 +6068,10 @@
   "carried": "from 11331831 0x562f80 by tools/winport/carry.py: server.dll, 279 bytes"
  },
  "_ZNK6ActionI7CZombieE19PrintStateToConsoleEv": {
-  "rva": "0x5c1290",
-  "build": "11331831",
+  "rva": "0x5c1ba0",
+  "build": "11345174",
   "why": "read by hand: the three calls of Action<CZombie>::ApplyResult (0x5bf4e0) after CHANGE_TO, SUSPEND_FOR and DONE land here; the same body as Action<CTFBot>'s (0x562000) on CZombie's own DebugString buffer (0x10b94d48). thiscall, no arguments, plain ret",
-  "carried": "from 11326272 0x5c1290 by tools/winport/carry.py: server.dll, 295 bytes"
+  "carried": "from 11331831 0x5c1290 read by hand: 0xbb0 after InvokeOnResume as on 11331831; neighbours moved +0x910"
  },
  "_ZNK6ActionI6CTFBotE18BuildDecoratedNameEPcPKS1_": {
   "name": "Action<CTFBot>::BuildDecoratedName [clone]",
@@ -6618,15 +6618,15 @@
   "why": "held for 11191711 at 0x308a40 (string); on 11267535 the same function between the same carried neighbours (score 10.0, runner-up 1.402), and 3 carried caller(s) call it"
  },
  "_ZN15CEconItemSchema15BInitAttributesEP9KeyValuesP10CUtlVectorI10CUtlString10CUtlMemoryIS3_iEE": {
-  "rva": "0x3adf10",
-  "build": "11331831",
-  "carried": "from 11326272 0x3adf10 by tools/winport/carry.py: server.dll, 1327 bytes",
+  "rva": "0x3ae340",
+  "build": "11345174",
+  "carried": "from 11331831 0x3adf10 read by hand: holds the Attribute definition index and Duplicate attribute definition strings; neighbours moved +0x430",
   "why": "held for 11191711 at 0x3acf80 (string); on 11267535 the same function between the same carried neighbours (score 10.0, runner-up 0.872), and 1 carried caller(s) call it"
  },
  "_ZN15CEconItemSchema32ItemTesting_CreateTestDefinitionEiiP9KeyValues": {
-  "rva": "0x3bd020",
-  "build": "11331831",
-  "carried": "from 11326272 0x3bd020 by tools/winport/carry.py: server.dll, 185 bytes",
+  "rva": "0x3bd490",
+  "build": "11345174",
+  "carried": "from 11331831 0x3bd020 read by hand: 0x190 before IterateAttributes as on 11331831; neighbours moved +0x470",
   "why": "held for 11191711 at 0x3bc230 (call); on 11267535 the same function between the same carried neighbours (score 6.0, runner-up 0.169), and 1 carried caller(s) call it"
  },
  "_ZN13CEconItemView4InitEiiij": {
@@ -6822,9 +6822,9 @@
   "why": "held for 11191711 at 0x6404d0 (string); on 11267535 the same function between the same carried neighbours (score 10.0, runner-up 0), and 5 carried caller(s) call it"
  },
  "_ZN16CTFWeaponBuilder10SetSubTypeEi": {
-  "rva": "0x605800",
-  "build": "11331831",
-  "carried": "from 11326272 0x605800 by tools/winport/carry.py: server.dll, 217 bytes",
+  "rva": "0x6061b0",
+  "build": "11345174",
+  "carried": "from 11331831 0x605800 read by hand: ends where the carried neighbour at 0x606280 starts, as on 11331831; neighbours moved +0x9b0",
   "why": "held for 11191711 at 0x6056f0 (string); on 11267535 the same function between the same carried neighbours (score 10.0), in the same vtable slot: 11 of 11 neighbouring slots agree; 11 of 11 neighbouring slots agree"
  },
  "_ZN21CTFWearableDemoShield16EndSpecialActionEP9CTFPlayer": {
@@ -7314,9 +7314,9 @@
   "why": "held for 11191711 at 0x3c4c90 (consensus); on 11267535 the same function between the same carried neighbours (score 6.0, runner-up 0), and 6 carried caller(s) call it"
  },
  "_ZNK8CNavMesh17GetNearestNavAreaERK6Vectorbfbbi": {
-  "rva": "0x409d70",
-  "build": "11331831",
-  "carried": "from 11326272 0x409d70 by tools/winport/carry.py: server.dll, 1745 bytes",
+  "rva": "0x40a6d0",
+  "build": "11345174",
+  "carried": "from 11331831 0x409d70 read by hand: holds the CNavMesh::GetNearestNavArea VPROF string",
   "why": "held for 11191711 at 0x409a60 (string); on 11267535 the same function between the same carried neighbours (score 10.0, runner-up 0), and 21 carried caller(s) call it"
  },
  "_ZNK8CNavMesh15GetGroundHeightERK6VectorPfPS0_": {
@@ -7368,9 +7368,9 @@
   "why": "held for 11191711 at 0x5d3f20 (consensus); on 11267535 the same function between the same carried neighbours (score 6.0, runner-up 0), and 1 carried caller(s) call it"
  },
  "_Z16NavAreaBuildPathI14CTFBotPathCostEbP8CNavAreaS2_PK6VectorRT_PS2_fib": {
-  "rva": "0x56a020",
-  "build": "11331831",
-  "carried": "from 11326272 0x56a020 by tools/winport/carry.py: server.dll, not unique in the old build, but unmoved: the same 1543 bytes at the same address",
+  "rva": "0x56a930",
+  "build": "11345174",
+  "carried": "from 11331831 0x56a020 read by hand: holds the NavAreaBuildPath VPROF string; neighbours moved +0x910",
   "why": "held for 11191711 at 0x569290 (call); on 11267535 the same function between the same carried neighbours (score 10.0, runner-up 10.0), and 4 carried caller(s) call it"
  },
  "_ZN4Path7ComputeI14CTFBotPathCostEEbP8INextBotP20CBaseCombatCharacterRT_fb": {
@@ -7836,9 +7836,9 @@
   "why": "held for 11191711 at 0x529640 (string); on 11267535 the same function between the same carried neighbours (score 9.574, runner-up 0); its 1 caller(s), not carried themselves, sit between the same carried neighbours too"
  },
  "_ZN9CTFPlayer18OnTakeDamage_AliveERK15CTakeDamageInfo": {
-  "rva": "0x506180",
-  "build": "11331831",
-  "carried": "from 11326272 0x506180 by tools/winport/carry.py: server.dll, 4096 bytes",
+  "rva": "0x506ae0",
+  "build": "11345174",
+  "carried": "from 11331831 0x506180 read by hand: holds Player.ResistanceHeavy/Medium/Light and the triggered-against log line",
   "why": "held for 11191711 at 0x505750 (string); on 11267535 the same function between the same carried neighbours (score 10.0), in the same vtable slot: 10 of 10 neighbouring slots agree"
  },
  "_ZN9CTFPlayer10RegenerateEb": {
