@@ -6371,6 +6371,28 @@ namespace Mod::Attr::Custom_Attributes
 		}
 	}
 
+	// Since ServerVersion 11345174 the game skips every attribute whose type
+	// does not report BSupportsGameplayModificationAndNetworking. Strings do
+	// not, so ApplyAttributeString never saw a string attribute (custom item
+	// model, sentry bullet weapon...). The loop as it was before that build.
+	DETOUR_DECL_MEMBER(void, CAttributeList_IterateAttributes, IEconItemAttributeIterator *pIterator)
+	{
+		auto list = reinterpret_cast<CAttributeList *>(this);
+		auto &attrs = list->Attributes();
+		for (int i = 0; i < attrs.Count(); i++) {
+			auto &attr = attrs[i];
+			const CEconItemAttributeDefinition *pAttrDef = attr.GetStaticData();
+			if (pAttrDef == nullptr || pAttrDef->GetType() == nullptr) continue;
+
+			// The game copies the 32-bit value into the union and leaves the
+			// rest of it undefined on 64 bits.
+			attribute_data_union_t value;
+			memset(&value, 0, sizeof(value));
+			value.m_Float = attr.GetValuePtr()->m_Float;
+			if (!pAttrDef->GetType()->OnIterateAttributeValue(pIterator, pAttrDef, value)) return;
+		}
+	}
+
 	DETOUR_DECL_MEMBER(void, CAttributeList_DestroyAllAttributes)
 	{
 		auto list = reinterpret_cast<CAttributeList *>(this);
@@ -10417,6 +10439,7 @@ namespace Mod::Attr::Custom_Attributes
 			MOD_ADD_DETOUR_MEMBER(CAttributeList_AddAttribute, "CAttributeList::AddAttribute");
 #endif
  			MOD_ADD_DETOUR_MEMBER(CAttributeList_DestroyAllAttributes, "CAttributeList::DestroyAllAttributes");
+			MOD_ADD_DETOUR_MEMBER(CAttributeList_IterateAttributes, "CAttributeList::IterateAttributes");
 
 			MOD_ADD_DETOUR_MEMBER(CWeaponMedigun_RemoveHealingTarget, "CWeaponMedigun::RemoveHealingTarget");
 			MOD_ADD_DETOUR_MEMBER(CWeaponMedigun_StartHealingTarget, "CWeaponMedigun::StartHealingTarget");
