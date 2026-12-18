@@ -29,12 +29,13 @@ on:
     inputs:
       sourcemod_ref:
         description: alliedmodders/sourcemod branch, tag or commit to build against (1.11-dev for a 1.12 server)
-        default: ce7dccfffbabe02f872f5ac3f4eb3f310e68f9f3
+        default: 9bc6b0d7569f1be090218aa8970815b4cbdb7f36
 
 env:
-  # 1.13.0-git7477. SourceMod 1.13 raised the extension API to 9 and refuses an
-  # extension built for 8, so a package built against 1.11-dev loads only on 1.12.
-  SOURCEMOD_REF: ${{ inputs.sourcemod_ref || 'ce7dccfffbabe02f872f5ac3f4eb3f310e68f9f3' }}
+  # 1.13.0-git7515, the drop tf2-archipelago pins. SourceMod 1.13 raised the
+  # extension API to 9 and refuses an extension built for 8, so a package built
+  # against 1.11-dev loads only on 1.12.
+  SOURCEMOD_REF: ${{ inputs.sourcemod_ref || '9bc6b0d7569f1be090218aa8970815b4cbdb7f36' }}
 
 jobs:
   build-and-package:
