@@ -46,7 +46,7 @@ on:
         default: ''
       sourcemod_ref:
         description: alliedmodders/sourcemod branch, tag or commit to build against (1.11-dev for a 1.12 server)
-        default: a830fd1dd6f69f57a6cd774eec883307a70a889b
+        default: 9bc6b0d7569f1be090218aa8970815b4cbdb7f36
       extensions_run:
         description: id of a tf2-archipelago Extensions run whose bundle (CBaseNPC, Actions, REST in Pawn built for SourceMod 1.13) the bed installs; empty takes the run for the head commit of archipelago_ref, waiting up to 60 min if it is still running and failing if it failed
         default: ''
@@ -86,9 +86,10 @@ jobs:
       HL2SDK_TF2: 53ea9e2aeee29c63b552adbabeaac15be2c1251a
       # A .pdb beside the DLL, for the bed's debugger. The package does not ship it.
       DEBUGINFO: '1'
-      # 1.13.0-git7477. SourceMod 1.13 raised the extension API to 9 and refuses
-      # an extension built for 8, so a DLL built against 1.11-dev loads only on 1.12.
-      SOURCEMOD_REF: ${{ inputs.sourcemod_ref || 'a830fd1dd6f69f57a6cd774eec883307a70a889b' }}
+      # 1.13.0-git7515, the drop tf2-archipelago pins. SourceMod 1.13 raised the
+      # extension API to 9 and refuses an extension built for 8, so a DLL built
+      # against 1.11-dev loads only on 1.12.
+      SOURCEMOD_REF: ${{ inputs.sourcemod_ref || '9bc6b0d7569f1be090218aa8970815b4cbdb7f36' }}
 
     steps:
     - uses: actions/checkout@v4
