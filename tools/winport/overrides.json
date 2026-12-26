@@ -1211,9 +1211,9 @@
   "why": "turned away (call match); returns the empty string for -1 and otherwise the loadout name table's entry, the Linux body; cdecl"
  },
  "_ZN11CBaseEntity19PrecacheScriptSoundEPKc": {
-  "rva": "0x331340",
-  "build": "11345174",
-  "carried": "from 11331831 0x330fa0 by tools/winport/carry.py: server.dll, 50 bytes",
+  "rva": "0x331e60",
+  "build": "11365273",
+  "carried": "from 11345174 0x331340 read by hand: pushes its one argument to CSoundEmitterSystem::PrecacheScriptSound (0x331e90, the 'PrecacheScriptSound failed, no such sound script entry' string); cdecl, 794 direct callers; neighbours moved +0xb20",
   "why": "turned away (pop 0 against an expected 4, but the function is a static member); forwards its one argument to the sound emitter system's PrecacheScriptSound, as the SDK does; cdecl"
  },
  "_Z22PrecacheParticleSystemPKc": {
@@ -1532,9 +1532,9 @@
   "why": "read by hand: thiscall, ret 4; walks m_Attributes (+4, count at +0x10, 0x10 a record), looks up each record's definition by index through the item schema and compares it with the argument; on a match shifts the tail down, decrements the count and calls the manager at +0x18 through slot 0x34, as the Linux body removes and notifies"
  },
  "_ZN4Path7ComputeI14CTFBotPathCostEEbP8INextBotRK6VectorRT_fbb": {
-  "rva": "0x56a600",
-  "build": "11345174",
-  "carried": "from 11331831 0x569cf0 read by hand: holds the Path::Compute(goal) VPROF string, 0x330 before NavAreaBuildPath as on 11331831",
+  "rva": "0x56b1e0",
+  "build": "11365273",
+  "carried": "from 11345174 0x56a600 read by hand: holds the Path::Compute(goal) VPROF string, 46 direct callers, 0x330 before NavAreaBuildPath as on 11345174; neighbours moved +0xbe0",
   "why": "read by hand: seven functions reference 'Path::Compute(goal)', one per cost functor; this one has 46 callers, all in the TFBot behaviours (0x56a284 to 0x57xxxx), where each of the other six has one"
  },
  "_ZN6CTFBot10LeaveSquadEv": {
@@ -1713,9 +1713,9 @@
   "why": "read by hand: CTFBot::GetFlagCaptureZone and CTFNavMesh::ComputeBombTargetDistance loop over the vector here, count at +0xc (0xa9aa14), where Linux reads 0x1866c18"
  },
  "_ZN24ITFBotHintEntityAutoList34m_ITFBotHintEntityAutoListAutoListE": {
-  "rva": "0xb8442c",
-  "build": "11345174",
-  "carried": "from 11331831 0xb96494 by tools/winport/carry.py: server.dll, 11 reference sites agree",
+  "rva": "0xb854e4",
+  "build": "11365273",
+  "carried": "from 11345174 0xb8442c read by hand: 0x581630 loops over the vector here, count at +0xc (0xb854f0), taking each element as the hint subobject at +0x384; the auto lists around it moved +0x10b8 too",
   "why": "read by hand: CTFBotHintEngineerNest::HintThink, CTFBotMvMEngineerHintFinder::FindHint and CTFBot::Event_Killed loop over the vector here, count at +0xc (0xb8fc80), where Linux reads 0x1967480"
  },
  "_ZN23IBaseProjectileAutoList33m_IBaseProjectileAutoListAutoListE": {
@@ -1839,9 +1839,9 @@
   "why": "the 0xa28 bytes there are the Linux array's, byte for byte, and nowhere else in server.dll"
  },
  "s_acttableMelee": {
-  "rva": "0x9c9088",
-  "build": "11345174",
-  "carried": "from 11331831 0x9db088 read by hand: the 0x198 bytes there are the Linux array's, byte for byte, and nowhere else in server.dll",
+  "rva": "0x9ca0c0",
+  "build": "11365273",
+  "carried": "from 11345174 0x9c9088 read by hand: the 0x198 bytes there are the Linux array's, byte for byte, and nowhere else in server.dll",
   "why": "the 0x198 bytes there are the Linux array's, byte for byte, and nowhere else in server.dll"
  },
  "_ZL11s_TankModel": {
@@ -1863,9 +1863,9 @@
   "why": "the ServerClass record naming CBaseCombatWeapon: name, send table 0x10a05738, next, class id, baseline index 0xffff, the shape of g_CBasePlayer_ClassReg (0x9a2440) and g_CBaseCombatCharacter_ClassReg (0x97a058)"
  },
  "_ZN21ICurrencyPackAutoList31m_ICurrencyPackAutoListAutoListE": {
-  "rva": "0xa8e93c",
-  "build": "11345174",
-  "carried": "from 11331831 0xaa09a4 by tools/winport/carry.py: server.dll, 6 reference sites agree",
+  "rva": "0xa8f9f4",
+  "build": "11365273",
+  "carried": "from 11345174 0xa8e93c read by hand: CCurrencyPack's constructor (0x44ec20) appends its +0x510 subobject to the vector here, count at +0xc (0xa8fa00), and the auto list destructor (0x44edf0) searches it; the auto lists around it moved +0x10b8 too",
   "why": "read by hand: CCurrencyPack's constructor (0x44b8e0) sets the auto list vtable at +0x510 and appends that subobject to the vector here, growing it through the allocation count at +4 and grow size at +8, count at +0xc (0xa9a270); ICurrencyPackAutoList's destructor (0x44bab0) searches the same vector for it, the FindAndRemove the Linux destructor does"
  },
  "g_aRawPlayerClassNamesShort": {
@@ -3421,11 +3421,11 @@
   "carried": "from 11345174 0x566a30 by tools/winport/carry.py: server.dll, 93 bytes"
  },
  "_ZN9CTFPlayer14ShouldTransmitEPK18CCheckTransmitInfo": {
-  "rva": "0x50fb10",
-  "build": "11345174",
+  "rva": "0x5106c0",
+  "build": "11365273",
   "vtidx": 20,
   "why": "read by hand: slot 20 of CTFPlayer's table (Linux 21). Both resolve the two observer handles (0x2038/0x2034 and 0x202c/0x2028 against the entity list), test the game rules state against 7, return 8 (FL_EDICT_ALWAYS) or tail into CBasePlayer::ShouldTransmit (0x2e9030). The string match that had put CTFPlayer::Spawn here is overridden by the Spawn entry",
-  "carried": "from 11331831 0x50f1a0 by tools/winport/carry.py: server.dll, 4096 bytes"
+  "carried": "from 11345174 0x50fb10 read by hand: slot 20 of CTFPlayer's table; resolves the observer handles at 0x202c and 0x2028, tests the game rules state against 7 and returns 8, now with null checks on the client edict; ret 4; neighbours moved +0xbb0"
  },
  "_ZNK11CBasePlayer8IsPlayerEv": {
   "rva": "0x5b7b0",
@@ -6026,10 +6026,10 @@
  },
  "_ZN6ActionI7CZombieE11ApplyResultEPS0_P8BehaviorIS0_E12ActionResultIS0_E": {
   "name": "Action<CZombie>::ApplyResult",
-  "rva": "0x5c0670",
-  "build": "11345174",
+  "rva": "0x5c1200",
+  "build": "11365273",
   "why": "read by hand: the ApplyResult instance (CHANGE_TO, SUSPEND_FOR and DONE, RESUME debug strings) that CZombieBehavior::Update (0x5c0f00) calls; thiscall, ret 0x14",
-  "carried": "from 11331831 0x5bfd60 read by hand: holds CHANGE_TO and DONE, RESUME; neighbours moved +0x910"
+  "carried": "from 11345174 0x5c0670 read by hand: holds CHANGE_TO and DONE, RESUME; 7 direct callers, all CZombie; neighbours moved +0xb90"
  },
  "_Z11TheNextBotsv": {
   "rva": "0x4176e0",
@@ -6050,10 +6050,10 @@
   "carried": "from 11345174 0x2f9420 by tools/winport/carry.py: server.dll, 106 bytes"
  },
  "_ZN6ActionI7CZombieE14InvokeOnResumeEPS0_P8BehaviorIS0_EPS1_": {
-  "rva": "0x5c0ff0",
-  "build": "11345174",
+  "rva": "0x5c1b80",
+  "build": "11365273",
   "why": "read by hand: the RESUMING body that Action<CZombie>::ApplyResult (0x5bf4e0) calls and that calls it back; same shape as Action<CTFBot>::InvokeOnResume (0x557960); thiscall with the ActionResult return pointer, ret 0x10",
-  "carried": "from 11331831 0x5c06e0 read by hand: holds RESUMING; neighbours moved +0x910"
+  "carried": "from 11345174 0x5c0ff0 read by hand: holds RESUMING; called by ApplyResult (0x5c1200) and by itself, and calls ApplyResult back; neighbours moved +0xb90"
  },
  "_ZN6ActionI7CZombieE11InvokeOnEndEPS0_P8BehaviorIS0_EPS1_": {
   "rva": "0x419290",
@@ -6068,10 +6068,10 @@
   "carried": "from 11345174 0x5638a0 by tools/winport/carry.py: server.dll, 279 bytes"
  },
  "_ZNK6ActionI7CZombieE19PrintStateToConsoleEv": {
-  "rva": "0x5c1ba0",
-  "build": "11345174",
+  "rva": "0x5c2730",
+  "build": "11365273",
   "why": "read by hand: the three calls of Action<CZombie>::ApplyResult (0x5bf4e0) after CHANGE_TO, SUSPEND_FOR and DONE land here; the same body as Action<CTFBot>'s (0x562000) on CZombie's own DebugString buffer (0x10b94d48). thiscall, no arguments, plain ret",
-  "carried": "from 11331831 0x5c1290 read by hand: 0xbb0 after InvokeOnResume as on 11331831; neighbours moved +0x910"
+  "carried": "from 11345174 0x5c1ba0 read by hand: the three calls of ApplyResult (0x5c1200) land here, and nothing else calls it; 0xbb0 after InvokeOnResume as on 11345174; plain ret"
  },
  "_ZNK6ActionI6CTFBotE18BuildDecoratedNameEPcPKS1_": {
   "name": "Action<CTFBot>::BuildDecoratedName [clone]",
@@ -7368,9 +7368,9 @@
   "why": "held for 11191711 at 0x5d3f20 (consensus); on 11267535 the same function between the same carried neighbours (score 6.0, runner-up 0), and 1 carried caller(s) call it"
  },
  "_Z16NavAreaBuildPathI14CTFBotPathCostEbP8CNavAreaS2_PK6VectorRT_PS2_fib": {
-  "rva": "0x56a930",
-  "build": "11345174",
-  "carried": "from 11331831 0x56a020 read by hand: holds the NavAreaBuildPath VPROF string; neighbours moved +0x910",
+  "rva": "0x56b510",
+  "build": "11365273",
+  "carried": "from 11345174 0x56a930 read by hand: holds the NavAreaBuildPath VPROF string; called by Path::Compute (0x56b1e0) and 4 more; neighbours moved +0xbe0",
   "why": "held for 11191711 at 0x569290 (call); on 11267535 the same function between the same carried neighbours (score 10.0, runner-up 10.0), and 4 carried caller(s) call it"
  },
  "_ZN4Path7ComputeI14CTFBotPathCostEEbP8INextBotP20CBaseCombatCharacterRT_fb": {

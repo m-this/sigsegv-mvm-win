@@ -79,6 +79,15 @@
 					lib   "server"
 					// verified: read by hand: the three calls of Action<CTFBot>::ApplyResult (0x550880) after CHANGE_TO, SUSPEND_FOR and DONE land here. It clears DebugString's static buffer (0x10b8e340), walks m_parent (+0xc) to the root, calls BuildDecoratedName (0x417ac0) and prints the result split at '(', ')' and '<' through ConColorMsg, as Linux 0xea0cc0 does. thiscall, no arguments, plain ret
 				}
+				"Action<CZombie>::ApplyResult"
+				{
+					type  "fixed"
+					sym   "_ZN6ActionI7CZombieE11ApplyResultEPS0_P8BehaviorIS0_E12ActionResultIS0_E"
+					addr  "0x5c1200"
+					build "11365273"
+					lib   "server"
+					// verified: read by hand: the ApplyResult instance (CHANGE_TO, SUSPEND_FOR and DONE, RESUME debug strings) that CZombieBehavior::Update (0x5c0f00) calls; thiscall, ret 0x14
+				}
 				"Action<CZombie>::InvokeOnEnd"
 				{
 					type  "fixed"
@@ -88,6 +97,15 @@
 					lib   "server"
 					// verified: read by hand: the ENDING body Action<CZombie>::ApplyResult (0x5bf4e0) calls. MSVC folded the identical InvokeOnEnd of several Action<T> into this one body, which is fine for the call thunk nextbot1.cpp makes of it; thiscall, ret 0xc
 				}
+				"Action<CZombie>::InvokeOnResume"
+				{
+					type  "fixed"
+					sym   "_ZN6ActionI7CZombieE14InvokeOnResumeEPS0_P8BehaviorIS0_EPS1_"
+					addr  "0x5c1b80"
+					build "11365273"
+					lib   "server"
+					// verified: read by hand: the RESUMING body that Action<CZombie>::ApplyResult (0x5bf4e0) calls and that calls it back; same shape as Action<CTFBot>::InvokeOnResume (0x557960); thiscall with the ActionResult return pointer, ret 0x10
+				}
 				"Action<CZombie>::BuildDecoratedName [clone]"
 				{
 					type  "fixed"
@@ -96,6 +114,15 @@
 					build "11365273"
 					lib   "server"
 					// verified: read by hand: MSVC folded every Action<T>::BuildDecoratedName into this one body, called by each PrintStateToConsole and DebugString (22 calls). GetName (vcall +0xa8, Linux +0xac) appended with V_strncat (0x6e66f0), then '( ' and the child (+0x10) recursively and ' )', then '<<' and the action we suspended (+0x14) recursively, as Linux's .isra clone does. Unlike that clone it keeps this: thiscall (buf, action), ret 8, which is what the thunk passes
+				}
+				"Action<CZombie>::PrintStateToConsole"
+				{
+					type  "fixed"
+					sym   "_ZNK6ActionI7CZombieE19PrintStateToConsoleEv"
+					addr  "0x5c2730"
+					build "11365273"
+					lib   "server"
+					// verified: read by hand: the three calls of Action<CZombie>::ApplyResult (0x5bf4e0) after CHANGE_TO, SUSPEND_FOR and DONE land here; the same body as Action<CTFBot>'s (0x562000) on CZombie's own DebugString buffer (0x10b94d48). thiscall, no arguments, plain ret
 				}
 				"CZombieIntention::Reset"
 				{
@@ -1857,6 +1884,15 @@
 					build "11365273"
 					lib   "server"
 					// verified: read by hand: the call match, the function CServerTools::SetMoveType forwards its two arguments to; pops 8
+				}
+				"CBaseEntity::PrecacheScriptSound"
+				{
+					type  "fixed"
+					sym   "_ZN11CBaseEntity19PrecacheScriptSoundEPKc"
+					addr  "0x331e60"
+					build "11365273"
+					lib   "server"
+					// verified: turned away (pop 0 against an expected 4, but the function is a static member); forwards its one argument to the sound emitter system's PrecacheScriptSound, as the SDK does; cdecl
 				}
 				"CBaseEntity::PrecacheModel"
 				{
@@ -7516,6 +7552,15 @@
 					lib   "server"
 					// verified: read by hand: CTFBot::GetFlagCaptureZone and CTFNavMesh::ComputeBombTargetDistance loop over the vector here, count at +0xc (0xa9aa14), where Linux reads 0x1866c18
 				}
+				"ICurrencyPackAutoList::m_ICurrencyPackAutoListAutoList"
+				{
+					type  "fixed"
+					sym   "_ZN21ICurrencyPackAutoList31m_ICurrencyPackAutoListAutoListE"
+					addr  "0xa8f9f4"
+					build "11365273"
+					lib   "server"
+					// verified: read by hand: CCurrencyPack's constructor (0x44b8e0) sets the auto list vtable at +0x510 and appends that subobject to the vector here, growing it through the allocation count at +4 and grow size at +8, count at +0xc (0xa9a270); ICurrencyPackAutoList's destructor (0x44bab0) searches the same vector for it, the FindAndRemove the Linux destructor does
+				}
 				"ILocomotion::IsPotentiallyTraversable"
 				{
 					type  "fixed"
@@ -7525,6 +7570,15 @@
 					lib   "server"
 					vtidx "92"
 					// vtable
+				}
+				"ITFBotHintEntityAutoList::m_ITFBotHintEntityAutoListAutoList"
+				{
+					type  "fixed"
+					sym   "_ZN24ITFBotHintEntityAutoList34m_ITFBotHintEntityAutoListAutoListE"
+					addr  "0xb854e4"
+					build "11365273"
+					lib   "server"
+					// verified: read by hand: CTFBotHintEngineerNest::HintThink, CTFBotMvMEngineerHintFinder::FindHint and CTFBot::Event_Killed loop over the vector here, count at +0xc (0xb8fc80), where Linux reads 0x1967480
 				}
 				"ITFFlameEntityAutoList::m_ITFFlameEntityAutoListAutoList"
 				{
@@ -8056,6 +8110,15 @@
 					build "11365273"
 					lib   "server"
 					// verified: read by hand: the static initializer at 0x1aca0 constructs it here (mov ecx, 0x10a3c6e8; call 0x2ed4c0), the constructor writes CLagCompensationManager's two vtables at +0 and +0xc, and lagcompensation (0x9a2458) holds 0x10a3c6f4, its ILagCompensationManager at +0xc
+				}
+				"s_acttableMelee"
+				{
+					type  "fixed"
+					sym   "s_acttableMelee"
+					addr  "0x9ca0c0"
+					build "11365273"
+					lib   "server"
+					// verified: the 0x198 bytes there are the Linux array's, byte for byte, and nowhere else in server.dll
 				}
 				"g_TFClassViewVectors"
 				{
@@ -12308,6 +12371,15 @@
 					lib   "server"
 					// verified: read by hand: mov eax, [ecx+0x21c]; cmp eax, [0x9d23e8]; sete al; ret, comparing the field TFMark (0x5d63f0) writes with the global MakeNewTFMarker (0x5d5970) increments. SelectSpawnArea (0x5ef2a0) calls it on each surrounding area and skips a true result, where Linux calls IsTFMarked; thiscall with no argument, plain ret
 				}
+				"NavAreaBuildPath<CTFBotPathCost>"
+				{
+					type  "fixed"
+					sym   "_Z16NavAreaBuildPathI14CTFBotPathCostEbP8CNavAreaS2_PK6VectorRT_PS2_fib"
+					addr  "0x56b510"
+					build "11365273"
+					lib   "server"
+					// verified: held for 11191711 at 0x569290 (call); on 11267535 the same function between the same carried neighbours (score 10.0, runner-up 10.0), and 4 carried caller(s) call it
+				}
 				"ISearchSurroundingAreasFunctor::IterateAdjacentAreas"
 				{
 					type  "fixed"
@@ -12326,6 +12398,15 @@
 					build "11365273"
 					lib   "server"
 					// verified: held for 11191711 at 0x588be0 (consensus); on 11267535 the same function between the same carried neighbours (score 10.0, runner-up 0), and 3 carried caller(s) call it
+				}
+				"Path::Compute<CTFBotPathCost> [vec]"
+				{
+					type  "fixed"
+					sym   "_ZN4Path7ComputeI14CTFBotPathCostEEbP8INextBotRK6VectorRT_fbb"
+					addr  "0x56b1e0"
+					build "11365273"
+					lib   "server"
+					// verified: read by hand: seven functions reference 'Path::Compute(goal)', one per cost functor; this one has 46 callers, all in the TFBot behaviours (0x56a284 to 0x57xxxx), where each of the other six has one
 				}
 				"FireEvent"
 				{
@@ -15130,6 +15211,16 @@
 					build "11365273"
 					lib   "server"
 					// verified: read by hand: m_nCurrency (+0x2448, the offset its send prop pushes) less the amount, floored at 0, stored with NetworkStateChanged when it changes; then if g_pGameRules is in MvM (+0xc72, as Linux) calls 0x5e2dc0 on g_pPopulationManager with (player, amount), Linux's AddPlayerCurrencySpent, the Linux body. Its three callers are Linux's: ClientCommand, Event_Killed and the upgrade purchase (0x5f6220). thiscall, ret 4 for the int
+				}
+				"CTFPlayer::ShouldTransmit"
+				{
+					type  "fixed"
+					sym   "_ZN9CTFPlayer14ShouldTransmitEPK18CCheckTransmitInfo"
+					addr  "0x5106c0"
+					build "11365273"
+					lib   "server"
+					vtidx "20"
+					// verified: read by hand: slot 20 of CTFPlayer's table (Linux 21). Both resolve the two observer handles (0x2038/0x2034 and 0x202c/0x2028 against the entity list), test the game rules state against 7, return 8 (FL_EDICT_ALWAYS) or tail into CBasePlayer::ShouldTransmit (0x2e9030). The string match that had put CTFPlayer::Spawn here is overridden by the Spawn entry
 				}
 				"CTFPlayer::UpdateOnRemove"
 				{
